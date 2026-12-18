@@ -132,22 +132,20 @@ The frontend CRM dashboard runs at **`http://localhost:5173`** and proxies `/api
 
 ---
 
-## 4. REST API Endpoints
 
-### Health Check
 - `GET /api/health`
 
-### Dashboard
+
 - `GET /api/dashboard/stats` — Returns `totalCustomers`, `totalTickets`, `openTickets`, `inProgressTickets`, `resolvedTickets`, `closedTickets`, `highPriorityTickets`, `urgentTickets`, and `recentTickets`.
 
-### Customers
+
 - `POST /api/customers` — Create a customer (`name`, `email`, optional `phone`)
 - `GET /api/customers` — List all customers (supports `?search=` by name or email)
 - `GET /api/customers/:id` — Get customer by ID with their tickets
 - `PUT /api/customers/:id` — Update customer fields
 - `DELETE /api/customers/:id` — Delete customer (cascades to their tickets)
 
-### Support Tickets
+
 - `POST /api/tickets` — Create a ticket (`customer_id`, `subject`, `description`, `status`, `priority`)
 - `GET /api/tickets` — List tickets (supports `?search=`, `?status=`, `?priority=`, `?customer_id=`)
 - `GET /api/tickets/:id` — Get ticket by ID with customer details
@@ -159,11 +157,10 @@ Allowed ticket `priority` values: `LOW`, `MEDIUM`, `HIGH`, `URGENT`
 
 ---
 
-## 5. Postman Testing Examples
 
 Import `postman_collection.json` directly into Postman, or test with these sample payloads:
 
-### Create Customer
+
 - **POST** `http://localhost:5000/api/customers`
 ```json
 {
@@ -173,7 +170,6 @@ Import `postman_collection.json` directly into Postman, or test with these sampl
 }
 ```
 
-### Create Ticket
 - **POST** `http://localhost:5000/api/tickets`
 ```json
 {
@@ -185,10 +181,8 @@ Import `postman_collection.json` directly into Postman, or test with these sampl
 }
 ```
 
-### Filter Tickets
 - **GET** `http://localhost:5000/api/tickets?search=SSO&status=OPEN&priority=URGENT`
 
-### Update Ticket Status
 - **PUT** `http://localhost:5000/api/tickets/1`
 ```json
 {
@@ -197,12 +191,10 @@ Import `postman_collection.json` directly into Postman, or test with these sampl
 }
 ```
 
-### Dashboard Stats
 - **GET** `http://localhost:5000/api/dashboard/stats`
 
 ---
 
-## 6. GitHub Upload Instructions
 
 ```bash
 cd helpdesk-pro
